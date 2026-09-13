@@ -3,6 +3,7 @@ import Terminal from "./components/Terminal";
 import Schematic from "./components/Schematic";
 import CodePanel from "./components/CodePanel";
 import ParameterBudget from "./components/ParameterBudget";
+import TrainingLab from "./components/TrainingLab";
 import { TelemetryStack, EGADDemo, HAMDemo, StreamDemo, HyperNetDemo } from "./components/LivePanels";
 import { totalLines, totalBytes } from "./data";
 
@@ -143,6 +144,7 @@ export default function App() {
               ["RUNBOOK", "#runbook"],
               ["SPEC", "#spec"],
               ["PARAMS", "#params"],
+              ["TRAIN", "#train"],
             ].map(([label, href]) => (
               <a key={href} href={href} className="hover:text-amber-soft transition-colors duration-200">
                 {label}
@@ -385,6 +387,17 @@ export default function App() {
             note="Total footprint vs. activated-per-token — toggle the backbone. The router keeps FLOPs at base-model size."
           />
           <ParameterBudget />
+        </section>
+
+        {/* ================= TRAINING LAB ================= */}
+        <section id="train" className="py-16 md:py-20 scroll-mt-20">
+          <SectionHead
+            index="06"
+            kicker="training lab"
+            title={<>Entrena los 137M parámetros entrenables de SAARI.</>}
+            note="Backbone congelado. Solo las sondas EGAD, el router y el HyperNet aprenden. Dataset sintético de código con tokens de alta/baja entropía."
+          />
+          <TrainingLab />
         </section>
       </main>
 
